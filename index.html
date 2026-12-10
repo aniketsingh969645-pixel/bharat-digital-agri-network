@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Digital Agri Network</title>
+<meta name="theme-color" content="#176b38">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f8f2;
+ color:#203329;
+}
+header{
+ background:#176b38;
+ color:white;
+ padding:22px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0}
+nav{
+ display:flex;
+ overflow-x:auto;
+ background:white;
+ padding:12px 5px;
+ gap:8px;
+ position:sticky;
+ top:0;
+}
+nav a{
+ color:#176b38;
+ text-decoration:none;
+ font-weight:bold;
+ white-space:nowrap;
+ padding:8px;
+}
+.hero{
+ margin:15px;
+ padding:28px 18px;
+ background:linear-gradient(120deg,#176b38,#4c9b54);
+ color:white;
+ border-radius:15px;
+}
+.hero h2{font-size:25px}
+.container{padding:15px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:white;
+ padding:18px 12px;
+ border-radius:13px;
+ box-shadow:0 2px 9px #00000010;
+ text-align:center;
+}
+.card h3{color:#176b38}
+.icon{font-size:32px}
+section{margin-bottom:25px}
+button{
+ background:#176b38;
+ color:white;
+ border:0;
+ padding:12px 16px;
+ border-radius:8px;
+ cursor:pointer;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:1px solid #ccc;
+ border-radius:7px;
+}
+.note{
+ background:#fff8dc;
+ padding:12px;
+ border-radius:8px;
+ font-size:14px;
+}
+footer{
+ background:#176b38;
+ color:white;
+ text-align:center;
+ padding:22px;
+ margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌾 Bharat Digital Agri Network</h1>
+<p>किसानों और कृषि व्यापार का डिजिटल प्लेटफॉर्म</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#weather">मौसम</a>
+<a href="#ai">AI सलाह</a>
+<a href="#store">Agri Store</a>
+<a href="#partner">Partnership</a>
+<a href="#account">My Account</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>खेती को बनाएँ स्मार्ट और आसान</h2>
+<p>मौसम, कृषि सलाह और कृषि उत्पाद एक ही प्लेटफॉर्म पर।</p>
+<button onclick="location.href='#store'">Agri Store देखें</button>
+</div>
+
+<div class="container">
+
+<section>
+<h2>हमारी सेवाएँ</h2>
+<div class="grid">
+<div class="card">
+<div class="icon">🌦️</div>
+<h3>Weather</h3>
+<p>मौसम की जानकारी</p>
+<a href="#weather">देखें</a>
+</div>
+
+<div class="card">
+<div class="icon">🤖</div>
+<h3>AI Agri Expert</h3>
+<p>फसल और खाद की सलाह</p>
+<a href="#ai">देखें</a>
+</div>
+
+<div class="card">
+<div class="icon">🏪</div>
+<h3>Agri Store</h3>
+<p>कृषि उत्पाद और दुकानें</p>
+<a href="#store">देखें</a>
+</div>
+
+<div class="card">
+<div class="icon">🤝</div>
+<h3>Partnership</h3>
+<p>कंपनी के साथ जुड़ें</p>
+<a href="#partner">देखें</a>
+</div>
+</div>
+</section>
+
+<section id="weather">
+<h2>🌦️ मौसम की जानकारी</h2>
+<div class="card">
+<p>अपने क्षेत्र के मौसम की जानकारी प्राप्त करें।</p>
+<p>मौसम सेवा जल्द जोड़ी जाएगी।</p>
+</div>
+</section>
+
+<section id="ai">
+<h2>🤖 AI Agri Expert</h2>
+<div class="card">
+<p>फसल की समस्या और कृषि संबंधी जानकारी के लिए AI सेवा।</p>
+<input type="text" placeholder="फसल का नाम लिखें">
+<textarea placeholder="अपनी समस्या लिखें"></textarea>
+<button onclick="alert('AI सेवा जल्द शुरू होगी।')">सलाह प्राप्त करें</button>
+<p class="note">यह Demo है। वास्तविक AI सलाह अभी उपलब्ध नहीं है।</p>
+</div>
+</section>
+
+<section id="store">
+<h2>🏪 Agri Store</h2>
+<div class="grid">
+<div class="card">
+<div class="icon">🌱</div>
+<h3>बीज</h3>
+<p>बीज उत्पाद</p>
+</div>
+<div class="card">
+<div class="icon">🧪</div>
+<h3>खाद एवं उर्वरक</h3>
+<p>कृषि पोषण उत्पाद</p>
+</div>
+<div class="card">
+<div class="icon">🌿</div>
+<h3>कीटनाशक</h3>
+<p>फसल सुरक्षा उत्पाद</p>
+</div>
+<div class="card">
+<div class="icon">🚜</div>
+<h3>कृषि उपकरण</h3>
+<p>खेती के उपकरण</p>
+</div>
+</div>
+
+<h3>अपनी दुकान जोड़ें</h3>
+<div class="card">
+<input type="text" placeholder="दुकान का नाम">
+<input type="text" placeholder="जिला">
+<input type="text" placeholder="दुकान का प्रकार">
+<button onclick="alert('दुकान जोड़ने की सुविधा जल्द शुरू होगी।')">दुकान जोड़ें</button>
+</div>
+
+<p class="note">दुकान और उत्पाद की वास्तविक लिस्टिंग सत्यापन तथा जरूरी लाइसेंस की जाँच के बाद ही शुरू होगी।</p>
+</section>
+
+<section id="partner">
+<h2>🤝 Company Partnership</h2>
+<div class="card">
+<p>कृषि कंपनियाँ हमारे प्लेटफॉर्म से जुड़ सकती हैं।</p>
+<input type="text" placeholder="कंपनी का नाम">
+<input type="text" placeholder="संपर्क व्यक्ति">
+<input type="email" placeholder="ईमेल">
+<textarea placeholder="Partnership के बारे में जानकारी"></textarea>
+<button onclick="alert('Partnership सुविधा जल्द शुरू होगी।')">Partnership Request</button>
+</div>
+</section>
+
+<section id="account">
+<h2>👤 My Account</h2>
+<div class="card">
+<p>दुकानदार और ग्राहक अकाउंट की सुविधा जल्द उपलब्ध होगी।</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<h3>Bharat Digital Agri Network</h3>
+<p>Digital Technology for Indian Agriculture</p>
+<p>© 2026 Bharat Digital Agri Network</p>
+</footer>
+
+</body>
+</html>
