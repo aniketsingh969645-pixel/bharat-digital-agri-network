@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Digital Agri Network</title>
+<meta name="theme-color" content="#176b38">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f8f2;color:#203329;
+}
+header{
+ background:#176b38;color:white;
+ padding:22px 15px;text-align:center;
+}
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0}
+nav{
+ display:flex;overflow-x:auto;background:white;
+ padding:12px 5px;gap:8px;position:sticky;top:0;
+}
+nav a{
+ color:#176b38;text-decoration:none;
+ font-weight:bold;white-space:nowrap;padding:8px;
+}
+.hero{
+ margin:15px;padding:28px 18px;
+ background:linear-gradient(120deg,#176b38,#4c9b54);
+ color:white;border-radius:15px;
+}
+.hero h2{font-size:25px}
+.container{padding:15px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:white;padding:18px 12px;
+ border-radius:13px;box-shadow:0 2px 9px #00000010;
+ text-align:center;margin-bottom:12px;
+}
+.card h3{color:#176b38}
+.icon{font-size:32px}
+section{margin-bottom:25px}
+button{
+ background:#176b38;color:white;border:0;
+ padding:12px 16px;border-radius:8px;cursor:pointer;
+ margin:5px 0;
+}
+input,select,textarea{
+ width:100%;padding:12px;margin:8px 0;
+ border:1px solid #ccc;border-radius:7px;
+}
+.note{
+ background:#fff8dc;padding:12px;
+ border-radius:8px;font-size:14px;
+}
+footer{
+ background:#176b38;color:white;text-align:center;
+ padding:22px;margin-top:25px;
+}
+.hidden{display:none}
+.product{
+ background:#f3f8f2;padding:12px;
+ margin:10px 0;border-radius:8px;text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌾 Bharat Digital Agri Network</h1>
+<p>किसानों और कृषि व्यापार का डिजिटल प्लेटफॉर्म</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#weather">मौसम</a>
+<a href="#ai">AI सलाह</a>
+<a href="#store">Agri Store</a>
+<a href="#partner">Partnership</a>
+<a href="#account">My Account</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>खेती को बनाएँ स्मार्ट और आसान</h2>
+<p>मौसम, कृषि सलाह और कृषि उत्पाद एक ही प्लेटफॉर्म पर।</p>
+<button onclick="location.href='#store'">Agri Store देखें</button>
+</div>
+
+<div class="container">
+
+<section>
+<h2>हमारी सेवाएँ</h2>
+<div class="grid">
+<div class="card">
+<div class="icon">🌦️</div>
+<h3>Weather</h3>
+<p>मौसम की जानकारी</p>
+<a href="#weather">देखें</a>
+</div>
+<div class="card">
+<div class="icon">🤖</div>
+<h3>AI Agri Expert</h3>
+<p>फसल और खाद की सलाह</p>
+<a href="#ai">देखें</a>
+</div>
+<div class="card">
+<div class="icon">🏪</div>
+<h3>Agri Store</h3>
+<p>कृषि उत्पाद और दुकानें</p>
+<a href="#store">देखें</a>
+</div>
+<div class="card">
+<div class="icon">🤝</div>
+<h3>Partnership</h3>
+<p>कंपनी के साथ जुड़ें</p>
+<a href="#partner">देखें</a>
+</div>
+</div>
+</section>
+
+<section id="weather">
+<h2>🌦️ मौसम की जानकारी</h2>
+<div class="card">
+<p>मौसम सेवा जल्द जोड़ी जाएगी।</p>
+</div>
+</section>
+
+<section id="ai">
+<h2>🤖 AI Agri Expert</h2>
+<div class="card">
+<p>AI सलाह सेवा जल्द शुरू होगी।</p>
+<p class="note">अभी वास्तविक AI सलाह उपलब्ध नहीं है।</p>
+</div>
+</section>
+
+<section id="store">
+<h2>🏪 Agri Store</h2>
+<div class="grid">
+<div class="card"><div class="icon">🌱</div><h3>बीज</h3></div>
+<div class="card"><div class="icon">🧪</div><h3>खाद एवं उर्वरक</h3></div>
+<div class="card"><div class="icon">🌿</div><h3>कीटनाशक</h3></div>
+<div class="card"><div class="icon">🚜</div><h3>कृषि उपकरण</h3></div>
+</div>
+
+<div class="note">
+अभी उत्पाद केवल संबंधित दुकानदार को दिखाई देंगे।
+सार्वजनिक लिस्टिंग और बिक्री की सुविधा बाद में जोड़ी जाएगी।
+</div>
+</section>
+
+<section id="account">
+<h2>👤 दुकानदार अकाउंट</h2>
+
+<div class="card" id="authBox">
+<h3>नया अकाउंट बनाएँ</h3>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="signUp()">Sign Up</button>
+
+<hr>
+
+<h3>पहले से अकाउंट है?</h3>
+<button onclick="signIn()">Login</button>
+<p id="authMessage"></p>
+</div>
+
+<div class="card hidden" id="dashboard">
+<h3>दुकानदार डैशबोर्ड</h3>
+<p id="userEmail"></p>
+<button onclick="signOut()">Logout</button>
+
+<hr>
+
+<h3>➕ नया प्रोडक्ट जोड़ें</h3>
+
+<input id="productName" placeholder="प्रोडक्ट का नाम">
+
+<select id="category">
+<option value="">कैटेगरी चुनें</option>
+<option>बीज</option>
+<option>खाद एवं उर्वरक</option>
+<option>कीटनाशक</option>
+<option>कृषि उपकरण</option>
+<option>अन्य</option>
+</select>
+
+<textarea id="description" placeholder="प्रोडक्ट का विवरण"></textarea>
+
+<input id="price" type="number" min="0" step="0.01" placeholder="कीमत रुपये में">
+
+<input id="stock" type="number" min="0" step="1" placeholder="स्टॉक की मात्रा">
+
+<button onclick="addProduct()">प्रोडक्ट जोड़ें</button>
+
+<p id="productMessage"></p>
+
+<hr>
+<h3>मेरे प्रोडक्ट</h3>
+<div id="myProducts">लॉगिन करने के बाद प्रोडक्ट दिखाई देंगे।</div>
+</div>
+
+</section>
+
+<section id="partner">
+<h2>🤝 Company Partnership</h2>
+<div class="card">
+<p>कृषि कंपनियाँ हमारे प्लेटफॉर्म से जुड़ सकती हैं।</p>
+<p>Partnership सुविधा जल्द शुरू होगी।</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<h3>Bharat Digital Agri Network</h3>
+<p>Digital Technology for Indian Agriculture</p>
+<p>© 2026 Bharat Digital Agri Network</p>
+</footer>
+
+<script>
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function signUp(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || !password){
+  showAuth("Email और Password भरें।");
+  return;
+ }
+ if(password.length < 8){
+  showAuth("Password कम से कम 8 अक्षरों का रखें।");
+  return;
+ }
+
+ const {data,error} = await db.auth.signUp({email,password});
+
+ if(error){
+  showAuth(error.message);
+  return;
+ }
+
+ showAuth("अकाउंट बनाने की प्रक्रिया शुरू हुई। यदि Email confirmation माँगा जाए, तो अपने Email में पुष्टि करें।");
+}
+
+async function signIn(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || !password){
+  showAuth("Email और Password भरें।");
+  return;
+ }
+
+ const {data,error} = await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  showAuth(error.message);
+  return;
+ }
+
+ showDashboard(data.user);
+}
+
+async function signOut(){
+ await db.auth.signOut();
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("authBox").classList.remove("hidden");
+}
+
+function showAuth(message){
+ document.getElementById("authMessage").textContent = message;
+}
+
+function showDashboard(user){
+ document.getElementById("authBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("userEmail").textContent = user.email;
+ loadProducts();
+}
+
+async function addProduct(){
+ const {data:{user}} = await db.auth.getUser();
+
+ if(!user){
+  document.getElementById("productMessage").textContent = "पहले Login करें।";
+  return;
+ }
+
+ const product_name = document.getElementById("productName").value.trim();
+ const category = document.getElementById("category").value;
+ const description = document.getElementById("description").value.trim();
+ const price = Number(document.getElementById("price").value);
+ const stock_quantity = Number(document.getElementById("stock").value);
+
+ if(!product_name || !category || document.getElementById("price").value === "" || document.getElementById("stock").value === ""){
+  document.getElementById("productMessage").textContent = "सभी जरूरी जानकारी भरें।";
+  return;
+ }
+
+ if(!Number.isFinite(price) || price < 0 || !Number.isInteger(stock_quantity) || stock_quantity < 0){
+  document.getElementById("productMessage").textContent = "कीमत और स्टॉक सही भरें।";
+  return;
+ }
+
+ const {error} = await db.from("products").insert({
+  product_name,
+  category,
+  description,
+  price,
+  stock_quantity,
+  owner_id:user.id,
+  approval_status:"pending"
+ });
+
+ if(error){
+  document.getElementById("productMessage").textContent = "Error: " + error.message;
+  return;
+ }
+
+ document.getElementById("productMessage").textContent = "प्रोडक्ट जुड़ गया। Approval Pending है।";
+
+ document.getElementById("productName").value = "";
+ document.getElementById("category").value = "";
+ document.getElementById("description").value = "";
+ document.getElementById("price").value = "";
+ document.getElementById("stock").value = "";
+
+ loadProducts();
+}
+
+async function loadProducts(){
+ const {data:{user}} = await db.auth.getUser();
+ if(!user) return;
+
+ const {data,error} = await db.from("products")
+  .select("product_name,category,description,price,stock_quantity,approval_status")
+  .order("created_at",{ascending:false});
+
+ const box = document.getElementById("myProducts");
+
+ if(error){
+  box.textContent = "प्रोडक्ट लोड नहीं हुए: " + error.message;
+  return;
+ }
+
+ if(!data || data.length === 0){
+  box.textContent = "अभी कोई प्रोडक्ट नहीं जोड़ा गया है।";
+  return;
+ }
+
+ box.innerHTML = "";
+
+ data.forEach(p=>{
+  const item = document.createElement("div");
+  item.className = "product";
+
+  const title = document.createElement("strong");
+  title.textContent = p.product_name;
+
+  const details = document.createElement("p");
+  details.textContent = p.category + " | ₹" + p.price + " | स्टॉक: " + p.stock_quantity;
+
+  const status = document.createElement("p");
+  status.textContent = "स्थिति: " + p.approval_status;
+
+  const desc = document.createElement("p");
+  desc.textContent = p.description || "";
+
+  item.append(title,details,status,desc);
+  box.appendChild(item);
+ });
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session){
+  showDashboard(data.session.user);
+ }
+});
+</script>
+
+</body>
+</html>
